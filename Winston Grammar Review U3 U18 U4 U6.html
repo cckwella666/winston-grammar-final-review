@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Winston's Grammar Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly classroom workbook for a 4th grader, clear and calm
+   IDEA: a stack of practice cards like the grammar book's exercise pages
+   PICTURE: the working quiz itself, card by card, with a score strip
+   COLOUR/TYPE: grape purple + sunny yellow + white; Baloo 2 titles, Nunito body
+   LAYOUT: title band, unit tabs, section chips, one column of question cards */
+:root{color-scheme:light dark;--bg:light-dark(#f7f3fb,#16111d);--card:light-dark(#fff,#221a2c);--ink:light-dark(#22182e,#f1eaf8);--soft:light-dark(#6b5c7b,#b8a9c8);--grape:light-dark(#5b2a86,#b98be0);--grape2:light-dark(#efe5f8,#2f2340);--sun:#ffc93c;--ok:light-dark(#1f8a4c,#5fd18f);--okbg:light-dark(#e5f6ec,#173326);--no:light-dark(#c62f3a,#ff7c85);--nobg:light-dark(#fdeaec,#3a1a1f);--line:light-dark(#e3d8ee,#3a2d4a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.1;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:#5b2a86;color:#fff;padding:clamp(22px,4vw,40px) max(5vw,16px) 0}
+.top .in{max-width:860px;margin:0 auto}
+.top h1{font-size:clamp(30px,5vw,44px)}
+.top p{margin:6px 0 18px;color:#e8dcf5}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{background:transparent;border:0;border-radius:14px 14px 0 0;padding:12px 18px;color:#fff;font-weight:800;min-height:48px}
+.tab[aria-selected=true]{background:var(--bg);color:var(--grape)}
+</style>
+<header class="top"><div class="in">
+  <h1>Winston's Final Grammar Review</h1>
+  <p>Unit 3 · Adjectives, Adverbs &amp; Comparisons &nbsp;|&nbsp; Unit 18 · Articles &nbsp;|&nbsp; Unit 4 · Will, Be going to &amp; Future Continuous &nbsp;|&nbsp; Unit 6 · Past Continuous &amp; Used to</p>
+  <nav class="tabs" role="tablist">
+    <button class="tab" role="tab" data-u="u3" aria-selected="true">Unit 3</button>
+    <button class="tab" role="tab" data-u="u18" aria-selected="false">Unit 18</button>
+    <button class="tab" role="tab" data-u="mix" aria-selected="false">Final Mix 1 · U3 &amp; U18</button>
+    <button class="tab" role="tab" data-u="mix2" aria-selected="false">Final Mix 2 · U4 &amp; U6</button>
+  </nav>
+</div></header>
+
+<style>
+main{max-width:860px;margin:0 auto;padding:20px max(4vw,14px) 60px}
+.score{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.score b{font-family:"Baloo 2";font-size:24px;color:var(--grape)}
+.meter{flex:1 1 160px;height:12px;border-radius:9px;background:var(--grape2);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--sun);transition:width .4s}
+.ghost{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 14px;font-weight:700;min-height:44px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:thin}
+.chip{flex:none;background:var(--card);border:2px solid var(--line);border-radius:30px;padding:8px 14px;font-weight:700;font-size:15px;min-height:44px}
+.chip[aria-pressed=true]{background:var(--grape);border-color:var(--grape);color:#fff}
+.sec h2{font-size:clamp(24px,3.6vw,30px);color:var(--grape);margin:26px 0 8px}
+.tip{background:var(--grape2);border-radius:14px;padding:4px 16px;margin-bottom:14px}
+.tip summary{font-weight:800;cursor:pointer;padding:10px 0;min-height:44px}
+.tip ul{margin:0 0 12px;padding-left:20px}.tip li{margin:4px 0}
+</style>
+<main>
+  <div class="score">
+    <b id="sc">0 / 0</b><span style="color:var(--soft)">correct on first try</span>
+    <div class="meter"><i id="bar"></i></div>
+    <button class="ghost" id="reset">Start over</button>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div id="list"></div>
+</main>
+
+<style>
+.q{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 18px;margin:12px 0;box-shadow:0 3px 0 var(--line)}
+.q .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--sun);color:#3a2600;font-weight:800;font-size:15px;margin-right:8px;vertical-align:middle}
+.q .p{font-size:18px;font-weight:600}
+.gap{display:inline-block;min-width:64px;border-bottom:3px solid var(--grape);text-align:center;padding:0 6px;color:var(--grape);font-weight:800}
+.gap.ok{color:var(--ok);border-color:var(--ok)}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.opts.col{flex-direction:column}
+.o{background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:9px 16px;min-height:46px;text-align:left;font-weight:700}
+.o[aria-pressed=true]{border-color:var(--grape);background:var(--grape2)}
+.o.right{border-color:var(--ok);background:var(--okbg)}
+.o.wrong{border-color:var(--no);background:var(--nobg);text-decoration:line-through}
+.chk{background:var(--grape);color:#fff;border:0;border-radius:12px;padding:10px 18px;font-weight:800;min-height:46px}
+.chk:disabled{opacity:.4;cursor:default}
+.fb{margin-top:12px;border-radius:12px;padding:10px 14px;display:none}
+.fb.show{display:block;animation:pop .25s}
+.fb.ok{background:var(--okbg)}.fb.no{background:var(--nobg)}
+.fb strong{display:block}
+@keyframes pop{from{transform:scale(.97);opacity:0}}
+.end{text-align:center;padding:24px;color:var(--soft)}
+</style>
+
+<script>
+{
+const B='___';
+/* each section: id, unit, title, tips[], qs:[prompt, options[], answerIndex, explanation] */
+const S=[
+{id:'aa',u:'u3',t:'Adjective or adverb?',tips:['<b>Adjectives</b> describe nouns: a <i>quick</i> runner, The test is <i>easy</i>.','<b>Adverbs</b> describe verbs (how, where, when, how often): He runs <i>quickly</i>.','Adjectives also come after <i>be</i> (and look, taste, feel): The soup <i>is</i> hot.'],qs:[
+['Winston is a '+B+' swimmer.',['quick','quickly'],0,'"Swimmer" is a noun, so we need an adjective.'],
+['The turtle walked '+B+' across the road.',['slow','slowly'],1,'How did it walk? We describe the verb, so we use an adverb.'],
+['Please speak '+B+'. The baby is sleeping.',['quiet','quietly'],1,'How should you speak? Adverb: quietly.'],
+['This soup tastes '+B+'!',['delicious','deliciously'],0,'After taste / look / feel we use an adjective. The soup is delicious.'],
+['She is a '+B+' singer. She sings '+B+'.',['good … well','well … good','good … good'],0,'good = adjective (good singer). well = adverb (sings well).'],
+['My dad drives very '+B+'.',['careful','carefully'],1,'How does he drive? Carefully (adverb).'],
+['The maths test was '+B+'.',['easy','easily'],0,'After "was" (be) we use an adjective.'],
+['Tom finished the maths test '+B+'.',['easy','easily'],1,'How did he finish? Easily (adverb).'],
+['He runs '+B+'. He is a '+B+' runner.',['fast … fast','fastly … fast','fast … fastly'],0,'"Fast" is the same as an adjective and an adverb. "Fastly" is not a word.'],
+['The children played '+B+' in the garden.',['happy','happily'],1,'How did they play? Happily.'],
+['Mum was '+B+' because I came home late.',['angry','angrily'],0,'After "was" we use an adjective.'],
+['Mum shouted '+B+' at the dog.',['angry','angrily'],1,'How did she shout? Angrily (adverb).'],
+['Lily works very '+B+'. She always gets good marks.',['hard','hardly'],0,'"Hard" is also an adverb. "Hardly" means almost not, so it is wrong here.'],
+['It rained '+B+' all night.',['heavy','heavily'],1,'How did it rain? Heavily.']
+]},
+{id:'ly',u:'u3',t:'Making adverbs',tips:['Most adjectives: add <b>-ly</b> → slow → slowly.','-le → -ly: simple → simply.','consonant + y → -ily: happy → happily.','Same form: hard, fast, early, late, daily, monthly.','Irregular: good → <b>well</b>.'],qs:[
+['happy → ?',['happyly','happily','happly'],1,'consonant + y → -ily: happily.'],
+['gentle → ?',['gentlely','gently','gentily'],1,'-le → -ly: gently.'],
+['careful → ?',['carefuly','carefully','carefullly'],1,'Just add -ly: careful + ly = carefully (two l’s).'],
+['good → ?',['goodly','well','better'],1,'good is irregular: the adverb is well.'],
+['busy → ?',['busyly','busily','busly'],1,'consonant + y → -ily: busily.'],
+['terrible → ?',['terribly','terriblely','terribley'],0,'-le → -ly: terribly.'],
+['noisy → ?',['noisyly','noisly','noisily'],2,'consonant + y → -ily: noisily.'],
+['Which word is the SAME as an adjective and an adverb?',['slow','late','quiet','sad'],1,'late (a late bus / He came late). The others need -ly.'],
+['Which word is NOT an adverb?',['loudly','daily','lovely','sadly'],2,'"Lovely" ends in -ly but it is an adjective: lovely children.']
+]},
+{id:'ord',u:'u3',t:'Kinds of adverbs & word order',tips:['How = manner (slowly), Where = place (here), When = time (yesterday), How often = frequency (always).','Frequency adverbs go <b>after</b> am/is/are/can but <b>before</b> the main verb: She <i>is never</i> late. He <i>never comes</i> late.','Order: <b>manner → place → time</b>: She sat lazily / by the pool / all day.','With go/come (movement): <b>place → manner → time</b>: He went to Tokyo / by plane / this morning.'],qs:[
+['"yesterday" tells us …',['how','where','when','how often'],2,'Yesterday = time (when).'],
+['"everywhere" tells us …',['how','where','when','how often'],1,'Everywhere = place (where).'],
+['"carefully" tells us …',['how','where','when','how often'],0,'Carefully = manner (how).'],
+['"seldom" tells us …',['how','where','when','how often'],3,'Seldom = not often (how often).'],
+['Choose the correct sentence.',['She always is late.','She is always late.','Always she is late.'],1,'Frequency adverbs come after "is".'],
+['Choose the correct sentence.',['He never eats meat.','He eats never meat.','Never he eats meat.'],0,'Frequency adverbs come before the main verb.'],
+['Jack '+B+' his homework.',['forgets often','often forgets','forgets always'],1,'Frequency adverb before the main verb: often forgets.'],
+['I '+B+' swim in the sea in summer.',['usually can','can usually','can swim usually'],1,'Frequency adverb after "can": can usually swim.'],
+['We played '+B+'.',['happily in the park yesterday','yesterday happily in the park','in the park yesterday happily'],0,'manner → place → time.'],
+['They went '+B+'.',['to Taipei by train last week','by train to Taipei last week','last week by train to Taipei'],0,'"went" is movement: place → manner → time.'],
+['She sang '+B+'.',['at the concert beautifully last night','beautifully at the concert last night','last night at the concert beautifully'],1,'manner → place → time.']
+]},
+{id:'adj',u:'u3',t:'Order of adjectives',tips:['<b>Opinion</b> (beautiful, cute) goes before fact words.','Fact order: <b>size → age → shape → colour → origin → material</b> + noun.','Example: a <i>lovely big old round brown Italian wooden</i> table (we rarely use so many!).'],qs:[
+['She bought a '+B+' dress.',['red beautiful','beautiful red'],1,'Opinion (beautiful) before colour (red).'],
+['We have a '+B+' table.',['wooden big brown','big brown wooden','brown big wooden'],1,'size → colour → material.'],
+['My uncle drives a '+B+' car.',['new Japanese small','small new Japanese','Japanese small new'],1,'size → age → origin.'],
+['I keep my pencils in a '+B+' box.',['round little plastic','little round plastic','plastic little round'],1,'size → shape → material.'],
+['Grandpa wears '+B+' shoes.',['lovely old leather','old lovely leather','leather old lovely'],0,'opinion → age → material.'],
+['Grandma has a '+B+' ring.',['gold old pretty','pretty old gold','old pretty gold'],1,'opinion → age → material.'],
+['There is a '+B+' cat on the wall.',['black fat cute','cute fat black','fat cute black'],1,'opinion → size → colour.'],
+['Mum bought two '+B+' vases.',['Chinese tall blue','tall blue Chinese','blue tall Chinese'],1,'size → colour → origin.'],
+['Which kind of adjective comes FIRST?',['colour','size','opinion','material'],2,'Opinion always comes first.']
+]},
+{id:'cmp',u:'u3',t:'Comparatives & superlatives',tips:['1 syllable: tall → taller (than) → the tallest (of/in).','2 syllables ending in -y, -er, -ly, -w: happy → happier → the happiest.','2+ syllables: beautiful → more beautiful → the most beautiful.','Spelling: large → larger; heavy → heavier; big → bigger (double the last letter).'],qs:[
+['tall → comparative',['taller','more tall','tallest'],0,'One syllable: add -er.'],
+['big → comparative',['biger','bigger','more big'],1,'One vowel between two consonants: double the g.'],
+['happy → comparative',['happyer','happier','more happy'],1,'-y → -ier.'],
+['thin → comparative',['thiner','thinner','more thin'],1,'Double the n: thinner.'],
+['large → comparative',['larger','largeer','more large'],0,'Ends in -e: just add -r.'],
+['hot → superlative',['the hotest','the hottest','the most hot'],1,'Double the t: the hottest.'],
+['heavy → superlative',['the heaviest','the heavyest','the most heavy'],0,'-y → -iest.'],
+['beautiful → superlative',['the beautifulest','the most beautiful','the more beautiful'],1,'Long word: the most …'],
+['friendly → comparative',['friendlier','friendlyer','more friendlier'],0,'friendly ends in -ly: friendlier.'],
+['A mouse is '+B+' than a cat.',['small','smaller','smallest'],1,'Two things + than → comparative.'],
+['My bag is '+B+' yours.',['heavier than','heavier of','heaviest than'],0,'Comparative + than.'],
+['Maths is '+B+' than art for me.',['difficulter','more difficult','most difficult'],1,'Long word: more difficult than.'],
+['Taipei 101 is '+B+' building in Taipei.',['taller','the tallest','the most tall'],1,'One out of many → superlative: the tallest.'],
+['She is the cleverest girl '+B+' our class.',['of','in','than'],1,'Superlative + in for a place or group: in our class.'],
+['This is the best day '+B+' all!',['in','of','than'],1,'the best … of all.'],
+['Winter is '+B+' season of the year.',['the coldest','the colder','coldest'],0,'Superlative needs "the": the coldest.']
+]},
+{id:'irr',u:'u3',t:'Irregular forms & adverbs',tips:['good/well → better → the best; bad/badly → worse → the worst.','much/many → more → the most; little → less → the least; far → further/farther → the furthest/farthest.','Adverbs: fast → faster; early → earlier; often → more often.','<b>very</b> + normal word (very cold). <b>much</b> + comparative (much colder).'],qs:[
+['This is '+B+' pizza I have ever eaten!',['the goodest','the best','the better'],1,'good → better → the best.'],
+['My cold is '+B+' today than yesterday.',['bad','worse','worst'],1,'bad → worse (than).'],
+['That was '+B+' film ever. I fell asleep!',['the baddest','the worse','the worst'],2,'bad → worse → the worst.'],
+['My house is '+B+' from school than yours.',['farer','farther','more far'],1,'far → farther / further (distance).'],
+['For '+B+' information, ask the teacher.',['further','farther','farest'],0,'further (adjective) = more.'],
+['I have '+B+' stickers than you.',['many','more','most'],1,'many → more (than).'],
+['I have '+B+' free time than my sister.',['littler','less','least'],1,'little → less (than).'],
+['Ben runs '+B+' than Leo.',['fast','faster','more fast'],1,'fast → faster.'],
+['Amy got up '+B+' than her brother.',['earlyer','earlier','more early'],1,'early → earlier.'],
+['Please visit us '+B+'.',['more often','oftener','more oftenly'],0,'often → more often.'],
+['It is '+B+' colder today than yesterday.',['very','much','more'],1,'much + comparative: much colder.'],
+['It is '+B+' cold today.',['very','much'],0,'very + normal adjective: very cold.']
+]},
+{id:'as',u:'u3',t:'as … as · less · the more …',tips:['Same: <b>as</b> tall <b>as</b>. Not the same: <b>not as / not so</b> tall <b>as</b>.','<b>less</b> … than / <b>the least</b> … of/in.','<b>the</b> + comparative, <b>the</b> + comparative: The harder you work, the more you learn.'],qs:[
+['Tom is '+B+' tall '+B+' his brother. They are the same height.',['as … as','so … than','more … as'],0,'Same → as … as.'],
+['A bike is not '+B+' fast '+B+' a car.',['as … as','more … than','as … than'],0,'not as … as.'],
+['My cat isn\'t '+B+' playful as my dog.',['so','than','more'],0,'not so … as = not as … as.'],
+['Lily is as '+B+' as Kate.',['tall','taller','tallest'],0,'as + normal adjective + as.'],
+['A bicycle is '+B+' expensive than a car.',['less','least','little'],0,'less … than.'],
+['This is '+B+' expensive toy of all.',['the less','the least','least'],1,'the least … of all.'],
+['The more you practise, '+B+' you get.',['the better','better','the best'],0,'the + comparative, the + comparative.'],
+['The harder you study, '+B+' marks you get.',['the good','the better','better'],1,'the + comparative: the better.'],
+['Which means the same as "A tiger is faster than an elephant"?',['An elephant isn\'t as fast as a tiger.','A tiger isn\'t as fast as an elephant.','An elephant is as fast as a tiger.'],0,'The elephant is slower, so it isn\'t as fast as the tiger.']
+]},
+{id:'too',u:'u3',t:'too · enough · too much / many',tips:['<b>too</b> + adjective (bad meaning): too hot to drink.','adjective + <b>enough</b>: big enough. <b>enough</b> + noun: enough money.','<b>too much</b> + uncountable (noise, sugar, money). <b>too many</b> + countable (cars, people).'],qs:[
+['This bag is '+B+' heavy for me to carry.',['too','enough'],0,'too + adjective = more than OK.'],
+['He is old '+B+' to ride a bike.',['too','enough'],1,'adjective + enough.'],
+['We don\'t have '+B+' chairs for everyone.',['too','enough'],1,'enough + noun.'],
+['Choose the correct sentence.',['She is enough tall to reach it.','She is tall enough to reach it.','She is tall too to reach it.'],1,'Enough goes AFTER an adjective.'],
+['This T-shirt is too small. It isn\'t '+B+' for me.',['big enough','enough big','too big'],0,'adjective + enough.'],
+['The baby is too young '+B+'.',['to walk','walk','walking'],0,'too + adjective + to + verb.'],
+['Can we buy this sofa? No, it\'s '+B+'.',['too expensive','expensive enough','enough expensive'],0,'We can\'t buy it → too expensive.'],
+['There is '+B+' noise in this room. I can\'t think!',['too much','too many'],0,'noise is uncountable → too much.'],
+['There are '+B+' people on the bus.',['too much','too many'],1,'people is countable → too many.'],
+['I ate '+B+' sweets and now my tooth hurts.',['too much','too many'],1,'sweets is countable → too many.'],
+['You put '+B+' sugar in my tea!',['too much','too many'],0,'sugar is uncountable → too much.'],
+['I can\'t buy it. I haven\'t got '+B+' money.',['too','enough','many'],1,'not enough + noun.'],
+['There isn\'t '+B+' milk for breakfast.',['enough','many','too many'],0,'not enough + noun.']
+]},
+{id:'aan',u:'u18',t:'a / an / some',tips:['<b>a</b> + consonant SOUND: a pen, a uniform (you-), a horse.','<b>an</b> + vowel SOUND: an apple, an hour (h is silent), an honest boy.','The next word decides: <b>a</b> big elephant, <b>an</b> old man.','<b>some</b> + plural or uncountable: some eggs, some milk.','No a/an before an adjective alone: It\'s expensive. (NOT It\'s an expensive.)'],qs:[
+[B+' orange',['a','an','some'],1,'"orange" starts with a vowel sound.'],
+[B+' umbrella',['a','an','some'],1,'"um-" is a vowel sound.'],
+[B+' uniform',['a','an','some'],0,'"uniform" sounds like "you-" → consonant sound.'],
+[B+' hour',['a','an','some'],1,'The h is silent: "our" → vowel sound.'],
+[B+' horse',['a','an','some'],0,'We say the h: consonant sound.'],
+[B+' milk',['a','an','some'],2,'Milk is uncountable → some.'],
+[B+' eggs',['a','an','some'],2,'Plural → some.'],
+[B+' honest boy',['a','an','some'],1,'Silent h: "onest" → an.'],
+[B+' old man',['a','an','some'],1,'"old" starts with a vowel sound.'],
+[B+' useful book',['a','an','some'],0,'"useful" sounds like "you-" → a.'],
+['It\'s '+B+' big elephant.',['a','an'],0,'The next word is "big" (consonant) → a.'],
+['It\'s '+B+' easy test.',['a','an'],1,'The next word is "easy" (vowel) → an.'],
+['My mum is '+B+' nurse.',['a','an','some'],0,'a/an after "be" for jobs.'],
+['Would you like '+B+' water?',['a','an','some'],2,'Water is uncountable → some.'],
+['I\'ve got '+B+' new sneakers.',['a','an','some'],2,'Sneakers is plural → some.'],
+['Choose the correct sentence.',['It\'s expensive.','It\'s an expensive.','It\'s a expensive.'],0,'No a/an before an adjective with no noun after it.']
+]},
+{id:'the',u:'u18',t:'a or the?',tips:['<b>a/an</b> = any one, or the first time we say it.','<b>the</b> = a specific one, or the second time: There\'s a cat. <i>The</i> cat is sleeping.','<b>the</b> with: cinema, theatre, radio, beach, seaside, countryside, world, weekend.','<b>the</b> with things that are only one: the sun, the moon, the earth; and superlatives: the best.'],qs:[
+['I saw '+B+' dog in the park. '+B+' dog was very big.',['a … The','the … A','a … A'],0,'First time: a. Second time: the.'],
+['I bought a cake and a pie. '+B+' cake was yummy.',['A','The'],1,'The cake was mentioned before → the.'],
+['There\'s '+B+' cat on the sofa.',['a','the'],0,'First time we talk about it → a.'],
+['Can you close '+B+' door, please?',['a','the'],1,'We both know which door → the.'],
+[B+' boy who sits next to me is funny.',['A','The'],1,'A specific boy (the one next to me) → the.'],
+['Let\'s go to '+B+' cinema on Saturday.',['a','the','— (nothing)'],1,'We say "the cinema".'],
+['We go to '+B+' beach every summer.',['the','a','— (nothing)'],0,'We say "the beach".'],
+['I listen to '+B+' radio in the car.',['the','a','— (nothing)'],0,'We say "the radio".'],
+['What do you do at '+B+' weekend?',['the','a','— (nothing)'],0,'We say "at the weekend".'],
+[B+' sun is very hot today.',['A','The','— (nothing)'],1,'There is only one sun → the.'],
+['He is '+B+' best player on the team.',['a','the','— (nothing)'],1,'Superlatives use the.'],
+['My uncle is '+B+' engineer.',['a','an','the'],1,'A job after "is"; "engineer" starts with a vowel sound → an.'],
+['"The dolphin is a clever animal." This sentence is about …',['one dolphin I know','all dolphins in general'],1,'a/the + singular noun can mean the whole group of animals.']
+]},
+{id:'pl',u:'u18',t:'the or nothing? Places & names',tips:['<b>the</b>: rivers, seas, oceans, groups of islands, states (the USA), mountain ranges, deserts, hotels, cinemas, museums, names with "of", families (the Smiths), nationalities (the Japanese).','<b>no the</b>: people\'s names, countries, cities, streets, parks, single mountains, single islands, lakes, continents.'],qs:[
+['We live in '+B+' Taiwan.',['the','— (nothing)'],1,'Most countries: no the.'],
+['My cousin lives in '+B+' USA.',['the','— (nothing)'],0,'States / united countries: the USA.'],
+['Whales live in '+B+' Pacific Ocean.',['the','— (nothing)'],0,'Oceans: the.'],
+['We climbed '+B+' Mount Fuji.',['the','— (nothing)'],1,'One mountain: no the.'],
+['They went skiing in '+B+' Alps.',['the','— (nothing)'],0,'Mountain ranges: the.'],
+['Camels live in '+B+' Sahara Desert.',['the','— (nothing)'],0,'Deserts: the.'],
+['London is on '+B+' River Thames.',['the','— (nothing)'],0,'Rivers: the.'],
+['Paris is in '+B+' Europe.',['the','— (nothing)'],1,'Continents: no the.'],
+['We took a boat on '+B+' Sun Moon Lake.',['the','— (nothing)'],1,'Lakes: no the.'],
+['Winston lives in '+B+' Taipei.',['the','— (nothing)'],1,'Cities: no the.'],
+['We had a picnic in '+B+' Daan Park.',['the','— (nothing)'],1,'Parks: no the.'],
+['Our school is on '+B+' Zhongshan Road.',['the','— (nothing)'],1,'Streets: no the.'],
+['We stayed at '+B+' Grand Hotel.',['the','— (nothing)'],0,'Hotels: the.'],
+['Let\'s visit '+B+' National Palace Museum.',['the','— (nothing)'],0,'Museums: the.'],
+['They went on holiday to '+B+' Maldives.',['the','— (nothing)'],0,'Groups of islands: the.'],
+['Ships sail across '+B+' Red Sea.',['the','— (nothing)'],0,'Seas: the.'],
+[B+' Wangs are our new neighbours.',['The','— (nothing)'],0,'A whole family: the Wangs.'],
+[B+' Japanese love sushi.',['The','— (nothing)'],0,'Nationality words for the people: the Japanese.']
+]},
+{id:'ev',u:'u18',t:'the or nothing? Everyday words',tips:['<b>no the</b>: sports, colours, meals, food/drinks in general, possessives (Kate\'s), home, Mum/Dad (our own), titles with names (Doctor Chen).','<b>no the</b>: school, bed, hospital, church, prison when used for their real purpose (go to school to learn).','<b>the</b>: musical instruments (play the violin), titles without names (the President).'],qs:[
+['I like playing '+B+' football.',['the','— (nothing)'],1,'Sports: no the.'],
+['My favourite colour is '+B+' blue.',['the','— (nothing)'],1,'Colours: no the.'],
+[B+' lunch is ready!',['The','— (nothing)'],1,'Meals: no the.'],
+[B+' milk is good for you.',['The','— (nothing)'],1,'Food and drinks in general: no the.'],
+['This is '+B+' Kate\'s pencil.',['the','— (nothing)'],1,'Possessive (Kate\'s): no the.'],
+['Winston plays '+B+' violin.',['the','— (nothing)'],0,'Musical instruments: the.'],
+['Dad isn\'t at '+B+' home yet.',['the','— (nothing)'],1,'"at home": no the.'],
+[B+' Mother is cooking dinner. (our mum)',['The','— (nothing)'],1,'Mother / Father for our own parents: no the.'],
+['Winston goes to '+B+' school by bus.',['the','— (nothing)'],1,'He goes to learn (real purpose) → no the.'],
+['Mum went to '+B+' school to talk to my teacher.',['the','— (nothing)'],0,'Mum is not a student; she visits the building → the.'],
+['It\'s ten o\'clock. Go to '+B+' bed!',['the','— (nothing)'],1,'go to bed (to sleep) → no the.'],
+[B+' President is visiting our city.',['The','— (nothing)'],0,'Title without a name → the.'],
+[B+' Doctor Chen is very kind.',['The','— (nothing)'],1,'Title + name → no the.']
+]},
+{id:'mx',u:'u18',t:'Spot the correct sentence (both units)',tips:['Read both sentences slowly. Look for: a/an, the, -ly, -er/-est, too/enough, word order.'],qs:[
+['Which is correct?',['He is a honest boy.','He is an honest boy.'],1,'Silent h → an honest.'],
+['Which is correct?',['She sings beautiful.','She sings beautifully.'],1,'Describe the verb → adverb.'],
+['Which is correct?',['This is the most fast car.','This is the fastest car.'],1,'Short word: the fastest.'],
+['Which is correct?',['I\'m not enough strong.','I\'m not strong enough.'],1,'adjective + enough.'],
+['Which is correct?',['We went to the Japan last year.','We went to Japan last year.'],1,'Countries: no the.'],
+['Which is correct?',['My brother is more tall than me.','My brother is taller than me.'],1,'tall → taller.'],
+['Which is correct?',['She bought a red beautiful bag.','She bought a beautiful red bag.'],1,'Opinion before colour.'],
+['Which is correct?',['Would you like a tea?','Would you like some tea?'],1,'Tea is uncountable → some.'],
+['Which is correct?',['It\'s much hotter today.','It\'s very hotter today.'],0,'much + comparative.'],
+['Which is correct?',['I usually am happy.','I am usually happy.'],1,'After "am".'],
+['Which is correct?',['There are too much cars.','There are too many cars.'],1,'Cars are countable → too many.'],
+['Which is correct?',['The Nile is the longest river in the world.','Nile is longest river in world.'],0,'Rivers: the. Superlatives: the. "the world".'],
+['Which is correct?',['I play the piano after the dinner.','I play the piano after dinner.'],1,'Instruments: the. Meals: no the.'],
+['Which is correct?',['He drives more carefully than his dad.','He drives carefullier than his dad.'],0,'-ly adverbs: more carefully.']
+]},
+/* ---- Final Mix 2 bank: Unit 4 & Unit 6 (u:'f2' / grp U4 or U6) ---- */
+{id:'wl',u:'f2',g:'U4',t:'will · be going to · shall',tips:[],qs:[
+['Look at those dark clouds! It '+B+' rain.',['will','is going to'],1,'We can SEE it (evidence) → be going to.'],
+['I\'m thirsty. I think I '+B+' get a glass of water.',['will','am going to'],0,'A decision made right now (on-the-spot) → will.'],
+['Don\'t worry. I '+B+' tell anyone your secret. I promise!',['won\'t','am not going to'],0,'Promises → will / won\'t.'],
+['We bought paint yesterday. We '+B+' paint my bedroom this weekend.',['will','are going to'],1,'Already decided (a plan) → be going to.'],
+['Grandma '+B+' 80 years old next month.',['will be','is being'],0,'Things that will happen and we can\'t control → will.'],
+['I think it '+B+' be sunny tomorrow.',['will','is going to'],0,'A guess with "I think" → will.'],
+['Watch out! You '+B+' fall off that chair!',['will','are going to'],1,'We can see it is about to happen → be going to.'],
+['Stop shouting or I '+B+' call your mum!',['will','am going to'],0,'A threat → will.'],
+['"This box is so heavy!" "I '+B+' help you."',['will','am going to'],0,'An offer made right now → will (I\'ll help you).'],
+['Now that I have saved enough money, I '+B+' buy a new game.',['will','am going to'],1,'An intention (already decided) → be going to.'],
+['She '+B+' probably come late.',['will','is going to'],0,'"probably" → will.'],
+[B+' I open the window for you?',['Shall','Will','Am'],0,'Offers with I / we → Shall.'],
+[B+' we have pizza for dinner?',['Shall','Are','Do'],0,'Suggestions with we → Shall.'],
+['"Shall we go to the park?" This sentence is a …',['promise','suggestion','threat'],1,'Shall we …? = a suggestion.'],
+['Which is correct?',['She will to come tomorrow.','She will come tomorrow.','She wills come tomorrow.'],1,'will + base verb (no to, no -s).']
+]},
+{id:'fc',u:'f2',g:'U4',t:'Other future forms & future continuous',tips:[],qs:[
+['Our plane '+B+' at 10:30 tomorrow morning.',['leaves','is going to leave','will be leaving'],0,'Timetables → present simple.'],
+['The movie '+B+' at 7 o\'clock tonight.',['starts','will start'],0,'Programmes / timetables → present simple.'],
+['I '+B+' the dentist at 4 p.m. tomorrow. I made an appointment.',['am seeing','see','will see'],0,'A fixed arrangement → present continuous.'],
+['Call me when you '+B+' home.',['get','will get'],0,'After when / as soon as / until / before / if → no will.'],
+['I will wait here until you '+B+'.',['come back','will come back'],0,'After until → present simple.'],
+['As soon as the bell '+B+', we will go out to play.',['rings','will ring'],0,'After as soon as → present simple.'],
+['If it '+B+' tomorrow, we will stay at home.',['rains','will rain'],0,'After if → present simple.'],
+['Before you '+B+' to bed, brush your teeth.',['go','will go'],0,'After before → present simple.'],
+['"When '+B+' ready?" "In five minutes!"',['will you be','you are'],0,'"When" is a question word here, so we CAN use will.'],
+['At 8 o\'clock tomorrow morning, I '+B+' on the bus to school.',['will sit','will be sitting','sit'],1,'In progress at a future time → future continuous (will be + -ing).'],
+['This time next week, we '+B+' on the beach in Kenting!',['will be lying','lie','are lie'],0,'In progress at a future time → will be + -ing.'],
+['Don\'t call me at 9 p.m. I '+B+' my homework then.',['will do','will be doing','do'],1,'In the middle of an action at 9 p.m. → future continuous.'],
+[B+' using your bike tomorrow? Can I borrow it?',['Will you be','Do you','Did you'],0,'Asking politely about someone\'s plans → Will you be …-ing?'],
+['Which is correct?',['They will be playing.','They will playing.','They will be play.'],0,'will + be + verb-ing.'],
+['Which is correct?',['He won\'t be working tomorrow.','He won\'t working tomorrow.','He not will be working tomorrow.'],0,'Negative: won\'t (will not) + be + -ing.'],
+['"I\'m going out tonight." or "I\'m going to go out tonight." Which does the book prefer?',['I\'m going out tonight.','I\'m going to go out tonight.'],0,'With go and come we usually use the present continuous.']
+]},
+{id:'pc',u:'f2',g:'U6',t:'Past continuous or past simple?',tips:[],qs:[
+['At 8 o\'clock last night, I '+B+' TV.',['watched','was watching'],1,'In the middle of an action at a stated past time → past continuous.'],
+['Linda '+B+' a bath when the phone rang.',['had','was having'],1,'The longer action that was interrupted → past continuous.'],
+['I was walking home when I '+B+' my teacher.',['saw','was seeing'],0,'The short action that interrupts → past simple.'],
+['While Dad '+B+' dinner, Mum was reading.',['cooked','was cooking'],1,'Two actions at the same time → past continuous.'],
+['They '+B+' football when it started to rain.',['played','were playing'],1,'They = were + -ing.'],
+['He woke up, '+B+' his teeth and went to school.',['brushed','was brushing'],0,'Actions one after another → past simple.'],
+['Thomas Edison '+B+' the light bulb.',['invented','was inventing'],0,'People who are no longer alive → past simple.'],
+['What '+B+' when the lights went out?',['did you do','were you doing'],1,'In progress when something happened → were you doing.'],
+['I '+B+' my homework at 7 o\'clock. Then I went to bed.',['finished','was finishing'],0,'A completed action at a stated time → past simple.'],
+['We '+B+' in the woods. The sun was shining and the birds were singing.',['were walking','walk','walked on'],0,'Background of a story → past continuous.'],
+['I '+B+' the answer, so I put up my hand.',['knew','was knowing'],0,'"know" is not used in the continuous.'],
+['The soup '+B+' really good.',['tasted','was tasting'],0,'"taste" (= has a flavour) is not used in the continuous.'],
+['He '+B+' his arm while he was playing basketball.',['broke','was breaking'],0,'The short action → past simple.'],
+[B+' you sleeping when I called?',['Were','Did','Was'],0,'you → were. Were you sleeping?'],
+['The children '+B+' at 10 p.m. They were still playing!',['wasn\'t sleeping','weren\'t sleeping','didn\'t sleeping'],1,'children (they) → weren\'t + -ing.'],
+['Which is correct?',['I was doing homework when the power went off.','I was doing homework when the power goes off.'],0,'It happened in the past → went.'],
+['catch → past',['catched','caught','caughted'],1,'Irregular: catch → caught.'],
+['swim → past',['swimmed','swam','swum'],1,'Irregular: swim → swam.'],
+['stop → past',['stoped','stopped','stopt'],1,'Double the p: stopped.'],
+['write → past',['writed','wrote','written'],1,'Irregular: write → wrote.']
+]},
+{id:'wg',u:'f2',g:'U6',t:'was / were going to',tips:[],qs:[
+['I '+B+' call you, but my phone died.',['was going to','used to','am going to'],0,'A plan in the past that didn\'t happen → was going to.'],
+['We were going to have a picnic, '+B+'.',['and we had a great time','but it started to rain'],1,'Was going to = it did NOT happen.'],
+['"She was going to buy a dress." This means …',['She bought the dress.','She planned to buy it but didn\'t.'],1,'was going to = planned, but didn\'t do it.'],
+['Tom '+B+' take the 7 o\'clock bus, but he woke up late.',['was going to','is going to','used to'],0,'Past plan that didn\'t happen.'],
+['They '+B+' move to Japan, but they changed their minds.',['were going to','was going to','are going to'],0,'They → were going to.']
+]},
+{id:'ut',u:'f2',g:'U6',t:'used to',tips:[],qs:[
+['I '+B+' be scared of the dark, but now I\'m not.',['use to','used to','am used to'],1,'A past habit that stopped → used to.'],
+['My grandpa '+B+' have a mobile phone. Now he has one.',['didn\'t use to','didn\'t used to','wasn\'t used to'],0,'After did / didn\'t → use to (no d).'],
+[B+' you use to live in Taichung?',['Did','Were','Used'],0,'Questions: Did you use to …?'],
+['She used to '+B+' her bike to school. Now she takes the MRT.',['ride','riding','rode'],0,'used to + base verb.'],
+['There '+B+' be a big tree here. Now it\'s gone.',['used to','was used to'],0,'Something true in the past but not now → used to.'],
+['Which is correct?',['He used to playing the piano.','He used to play the piano.'],1,'used to + base verb.'],
+['Did he use to '+B+' glasses?',['wear','wearing','wore'],0,'use to + base verb.'],
+['When I was little, I '+B+' cry a lot.',['used to','was used to'],0,'A past habit → used to + verb.']
+]},
+{id:'bu',u:'f2',g:'U6',t:'be used to · get used to',tips:[],qs:[
+['I '+B+' getting up early. I do it every day.',['used to','am used to','use to'],1,'It is normal for me now → be used to + -ing.'],
+['Mia is new in Taiwan. She isn\'t used to '+B+' with chopsticks yet.',['eat','eating','ate'],1,'be used to + verb-ing.'],
+['The new school is big, but you\'ll soon '+B+' it.',['get used to','used to','use to'],0,'Becoming normal → get used to.'],
+['Canada was very cold, but we '+B+' it after a few weeks.',['got used to','used to','get used to'],0,'Past: got used to.'],
+['He is used to '+B+' the bus to school.',['take','taking','took'],1,'be used to + -ing.'],
+['"I am used to the noise." This means …',['I did it in the past.','It is normal for me now.'],1,'be used to = it doesn\'t bother me now.'],
+['Grandma still hasn\'t '+B+' to the hot weather.',['gotten used','used','get used'],0,'has / hasn\'t gotten used to.'],
+['She '+B+' living in the city now.',['is used to','used to','use to'],0,'Now → is used to + -ing.'],
+['Which is correct?',['I\'m used to wake up at 6.','I\'m used to waking up at 6.'],1,'be used to + -ing.'],
+['My dad works at night, so he '+B+' sleeping in the daytime.',['is used to','used to'],0,'Normal for him now → is used to + -ing.'],
+['Which is correct?',['David was used to the warm weather in Taiwan now.','David is used to the warm weather in Taiwan now.'],1,'"now" → is used to.']
+]}
+];
+const MIX={
+ mix:{pool:['u3','u18'],title:'Final Mix 1 · 20 questions from Units 3 & 18',tips:null},
+ mix2:{pool:['f2'],title:'Final Mix 2 · 20 questions from Units 4 & 6',tips:[
+  ['Unit 4 rules',['<b>will</b>: not sure yet, on-the-spot decisions, offers, promises, threats, predictions with think / probably, things we can\'t control.','<b>be going to</b>: plans already decided, or when we can SEE it will happen (dark clouds → it\'s going to rain).','<b>Shall I / we</b> …? for offers and suggestions.','Present continuous = fixed arrangement (I\'m seeing the dentist at 4). Present simple = timetables (The train leaves at 9).','No will after <b>when, as soon as, until, before, if</b>: Call me when you arrive.','Future continuous <b>will be + -ing</b>: in progress at a future time (At 8 tomorrow I\'ll be sitting on the bus).']],
+  ['Unit 6 rules',['Past continuous <b>was / were + -ing</b>: in progress at a past time, two actions at the same time, the long action that gets interrupted, story background.','Past simple: finished actions, one after another, the short action that interrupts, people no longer alive, verbs like know / like / want / taste.','<b>was going to</b>: a past plan that did NOT happen.','<b>used to + verb</b>: past habit, not now. didn\'t use to / Did you use to …?','<b>be / get used to + -ing or noun</b>: it is (or becomes) normal for me. I\'m used to getting up early.']]]}
+};
+
+const $=s=>document.querySelector(s);
+const st={};           // key -> {pick, checked, first}
+let unit='u3', sec='all', mixSets={}, mixView='mix';
+const esc=t=>t.replace(/&(?![a-z]+;)/g,'&amp;');
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+// per-question option order (shuffle long sentence options only)
+const order={};
+S.forEach(s=>s.qs.forEach((q,i)=>{const k=s.id+i;const idx=q[1].map((_,j)=>j);order[k]=q[1].some(o=>o.length>14)?shuffle(idx):idx}));
+
+function promptHTML(q,k){
+  const s=st[k];let p=esc(q[0]);
+  if(s&&s.checked&&s.ok){const parts=q[1][q[2]].split(' … ');let n=0;p=p.replace(/___/g,()=>`<span class="gap ok">${esc((parts[n++]||parts[0]).replace('— (nothing)','✗'))}</span>`)}
+  else p=p.replace(/___/g,'<span class="gap">&nbsp;?&nbsp;</span>');
+  return p}
+
+function card(s,i,num){
+  const q=s.qs[i],k=s.id+i,x=st[k]||{};const long=q[1].some(o=>o.length>22);
+  const opts=order[k].map(j=>{let c='';if(x.checked){if(j===q[2]&&x.ok)c='right';else if(j===x.pick&&!x.ok)c='wrong'}
+    return `<button class="o ${c}" data-k="${k}" data-j="${j}" aria-pressed="${x.pick===j}" ${x.checked?'disabled':''}>${esc(q[1][j])}</button>`}).join('');
+  const fb=x.checked?(x.ok?`<div class="fb ok show"><strong>✓ Correct!</strong>${esc(q[3])}</div>`:`<div class="fb no show"><strong>✗ Not quite. Have another go!</strong>Hint: ${esc(q[3])}</div>`):'';
+  const btn=x.checked?(x.ok?'':`<button class="chk" data-try="${k}">Try again</button>`):`<button class="chk" data-chk="${k}" ${x.pick==null?'disabled':''}>Check the answer</button>`;
+  return `<div class="q" id="q-${k}"><div class="p"><span class="n">${num}</span>${promptHTML(q,k)}</div><div class="opts ${long?'col':''}">${opts}</div>${btn}${fb}</div>`}
+
+function tipHTML(s){return `<details class="tip"><summary>💡 Rule reminder</summary><ul>${s.tips.map(t=>'<li>'+t+'</li>').join('')}</ul></details>`}
+
+function render(){
+  const secs=S.filter(s=>s.u===unit);
+  if(MIX[unit]){
+    const M=MIX[unit];
+    let chips=`<button class="chip" id="newmix" aria-pressed="${mixView==='mix'}">🔀 New mix of 20</button>`;
+    if(unit==='mix2')chips+=`<button class="chip" data-view="U4" aria-pressed="${mixView==='U4'}">All Unit 4 questions</button><button class="chip" data-view="U6" aria-pressed="${mixView==='U6'}">All Unit 6 questions</button>`;
+    $('#chips').innerHTML=chips;
+    const tips=M.tips?M.tips.map(([h,l])=>`<details class="tip"><summary>💡 ${h}</summary><ul>${l.map(t=>'<li>'+t+'</li>').join('')}</ul></details>`).join(''):'';
+    if(mixView!=='mix'){
+      $('#list').innerHTML=`<section class="sec"><h2>All Unit ${mixView.slice(1)} questions</h2>${tips}</section>`+S.filter(s=>s.g===mixView).map(s=>`<section class="sec"><h2>${esc(s.t)}</h2>${s.qs.map((_,i)=>card(s,i,i+1)).join('')}</section>`).join('');
+    }else{
+      if(!mixSets[unit]){const all=[];S.filter(s=>M.pool.includes(s.u)).forEach(s=>s.qs.forEach((_,i)=>all.push([s,i])));mixSets[unit]=shuffle(all).slice(0,20)}
+      $('#list').innerHTML=`<section class="sec"><h2>${M.title}</h2>${tips}`+mixSets[unit].map(([s,i],n)=>card(s,i,n+1)).join('')+`</section><p class="end">Finished? Tap “New mix of 20” for different questions.</p>`;
+    }
+  }else{
+    $('#chips').innerHTML=[['all','All sections']].concat(secs.map(s=>[s.id,s.t])).map(([id,t])=>`<button class="chip" data-sec="${id}" aria-pressed="${sec===id}">${esc(t)}</button>`).join('');
+    $('#list').innerHTML=secs.filter(s=>sec==='all'||s.id===sec).map(s=>`<section class="sec"><h2>${esc(s.t)}</h2>${tipHTML(s)}${s.qs.map((_,i)=>card(s,i,i+1)).join('')}</section>`).join('');
+  }
+  score()}
+
+function score(){
+  const v=Object.values(st).filter(x=>x.first!=null);const ok=v.filter(x=>x.first).length;
+  $('#sc').textContent=ok+' / '+v.length;$('#bar').style.width=(v.length?ok/v.length*100:0)+'%'}
+
+function find(k){const s=S.find(s=>k.startsWith(s.id)&&!isNaN(k.slice(s.id.length)));return [s,+k.slice(s.id.length)]}
+function redraw(k){const el=document.getElementById('q-'+k);const [s,i]=find(k);const num=el.querySelector('.n').textContent;const t=document.createElement('div');t.innerHTML=card(s,i,num);el.replaceWith(t.firstChild)}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.classList.contains('tab')){unit=b.dataset.u;sec='all';mixView='mix';document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t===b));render();window.scrollTo(0,0);return}
+  if(b.dataset.sec){sec=b.dataset.sec;render();return}
+  if(b.id==='newmix'){if(mixView==='mix')delete mixSets[unit];mixView='mix';render();return}
+  if(b.dataset.view){mixView=b.dataset.view;render();window.scrollTo(0,0);return}
+  if(b.id==='reset'){for(const k in st)delete st[k];mixSets={};render();return}
+  if(b.dataset.j!=null){const k=b.dataset.k;st[k]=st[k]||{};st[k].pick=+b.dataset.j;redraw(k);return}
+  if(b.dataset.chk){const k=b.dataset.chk,x=st[k],[s,i]=find(k);x.checked=true;x.ok=x.pick===s.qs[i][2];if(x.first==null)x.first=x.ok;redraw(k);score();return}
+  if(b.dataset.try){const k=b.dataset.try;st[k].checked=false;st[k].pick=null;redraw(k);return}
+});
+render();
+}
+</script>
+</body>
+</html>
